@@ -1,0 +1,47 @@
+== smw2dot ==
+
+=== Description ===
+
+Very simple converter that can create a map of signals used in smw/umc/cmc configurational files of [[http://www.crestron.com|Crestron]] equipment in a form of graph ([[http://en.wikipedia.org/wiki/DOT_language|dot]] file format).
+It requires software pack from [[http://www.graphviz.org|GraphViz]] to create a pictures from dot-files.
+
+=== Usage ===
+
+If you get SMW file from SIMPL Windows or UMC/CMC module. (i.e. looking like [[http://imageshack.com/a/img924/207/4T2qI5.png|analog_bool.umc]])
+
+Than basic usage with result looking like [[http://imageshack.com/a/img923/3686/Fwh14I.png|this]] will be:
+{{{
+$ python smw2dot analog_bool.umc > analog_bool.dot
+$ dot -Tpng -o analog_bool.png analog_bool.dot
+}}}
+
+Different way with [[http://imageshack.com/a/img922/3461/yrT0kQ.png|that]] result is:
+{{{
+$ python smw2dot.py -m -o analog_bool.dot analog_bool.umc
+$ dot -Tpng -o analog_bool.png analog_bool.dot
+}}}
+
+There is some primitive help function =)
+{{{
+$ python smw2dot.py -h
+Usage: smw2dot.py [options] inputfile
+inputfile of smw/umc/cmc Crestron's filetypes
+
+Options:
+  -h, --help            show this help message and exit
+  -o FILE, --output=FILE
+                        write result to FILE
+  -m, --merged          make "merged signals" version
+}}}
+
+=== Internals ===
+
+* [[http://bitbucket.org/d41/smw2dot/src/tip/logicsym.py|logicsym.py]] hold names on IDs for blocks in "Logic Symbols" of simpl library.
+* [[http://bitbucket.org/d41/smw2dot/src/tip/smw2dot.py|smw2dot.py]] main parts are: tokenize, parse and make_dot. Text from file go to tokenize, that generates tokens (dictionary type), parse get header/signals/symbols from stream and creating dot with this info.
+
+=== Pictures =) ===
+
+{{http://imageshack.com/a/img924/207/4T2qI5.png|module in SIMPL Windows environment}}
+{{http://imageshack.com/a/img923/3686/Fwh14I.png|module after conversion to png}}
+
+Have [[http://imageshack.com/a/img921/9749/wZE90A.png|fun]]!
